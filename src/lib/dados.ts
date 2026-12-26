@@ -47,6 +47,7 @@ export type Evento = {
   horario: string;
   local: string;
   descricao: string | null;
+  volta_em?: string | null; // recesso: data de retorno
 };
 
 export type Devocional = {
@@ -73,7 +74,7 @@ export type Mensagem = {
 /** Encontros semanais (recorrentes), ordenados de domingo a sábado. */
 export async function encontrosDaSemana(): Promise<Evento[]> {
   const linhas = await rest<Evento[]>(
-    'agenda_eventos?select=id,nome,tipo,recorrente,dia_semana,data,horario,local,descricao&recorrente=eq.true&order=dia_semana.asc',
+    'agenda_eventos?select=id,nome,tipo,recorrente,dia_semana,data,horario,local,descricao,volta_em&recorrente=eq.true&order=dia_semana.asc',
     fixtures.encontros as Evento[],
   );
   return linhas.length ? linhas : (fixtures.encontros as Evento[]);

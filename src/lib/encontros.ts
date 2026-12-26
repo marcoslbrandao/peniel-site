@@ -7,6 +7,7 @@
 
 import type { Evento } from './dados';
 import { DIAS, horaCurta } from './dados';
+import { emRecesso } from './datas';
 
 type Apresentacao = { titulo: string; convite: string };
 
@@ -33,6 +34,7 @@ export type Cartao = {
   ehEstudo: boolean;
   ehOracao: boolean;
   diaSemana: number;
+  voltaEm: string | null; // só enquanto estiver em recesso
 };
 
 function localCurto(e: Evento): string {
@@ -55,6 +57,7 @@ export function cartoes(eventos: Evento[]): Cartao[] {
         ehEstudo: /estudo/i.test(e.nome),
         ehOracao: /ora[çc][ãa]o/i.test(e.nome),
         diaSemana: e.dia_semana as number,
+        voltaEm: emRecesso(e.volta_em) ? e.volta_em! : null,
       };
     });
 }

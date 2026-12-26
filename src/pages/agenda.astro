@@ -37,7 +37,8 @@ const SELO = { presencial: ['Presencial', 'selo-presencial'], online: ['Online',
                 <p>{c.convite}</p>
                 <div class="item-agenda-meta">
                   <span><Icone nome="pino" tam={15} cor="#534AB7" /> {e.local}</span>
-                  {ehEstudo && estudoISO && <span><Icone nome="calendario" tam={15} cor="#534AB7" /> Próximo: {dataBR(estudoISO)}</span>}
+                  {c.voltaEm && <span><Icone nome="calendario" tam={15} cor="#534AB7" /> Volta em {dataBR(c.voltaEm)}</span>}
+                  {!c.voltaEm && ehEstudo && estudoISO && <span><Icone nome="calendario" tam={15} cor="#534AB7" /> Próximo: {dataBR(estudoISO)}</span>}
                 </div>
               </div>
               <div class="acoes">

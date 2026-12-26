@@ -3,7 +3,8 @@ import Icone from '../Icone.astro';
 import Bandeira from '../Bandeira.astro';
 import { rota } from '../../lib/rotas';
 import { LINKS, CULTO } from '../../lib/config';
-import { proximoDomingo } from '../../lib/datas';
+import { proximoCulto } from '../../lib/datas';
+const culto = proximoCulto();
 ---
 <section class="hero" data-aovivo="nao" aria-labelledby="hero-titulo">
   <div class="wrap">
@@ -29,8 +30,8 @@ import { proximoDomingo } from '../../lib/datas';
     <aside class="card-culto" aria-label="Próximo culto">
       <div>
         <span class="rotulo">Próximo culto</span>
-        <h3 style="margin-top:5px">Domingo, 18h</h3>
-        <span class="data-culto" data-proximo-domingo>{proximoDomingo()}</span>
+        <h3 style="margin-top:5px" data-culto="titulo">{culto.titulo}</h3>
+        <span class="data-culto" data-culto="data">{culto.data}</span>
       </div>
       <div class="linha"></div>
       <div style="display:flex;flex-direction:column;gap:13px">
@@ -40,7 +41,7 @@ import { proximoDomingo } from '../../lib/datas';
         </div>
         <div class="info">
           <Icone nome="relogio" tam={19} cor="#534AB7" traco={1.7} />
-          <div><strong>Das 18h às 20h</strong><span>Chegue uns 15 minutos antes</span></div>
+          <div><strong data-culto="horario">{culto.horario}</strong><span>Chegue uns 15 minutos antes</span></div>
         </div>
       </div>
       <div class="nota-traducao">
@@ -52,15 +53,16 @@ import { proximoDomingo } from '../../lib/datas';
 </section>
 
 <script>
-  import { aoVivoPeloHorario, proximoDomingo } from '../../lib/datas';
+  import { aoVivoPeloHorario, proximoCulto } from '../../lib/datas';
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/config';
 
   const hero = document.querySelector<HTMLElement>('.hero');
   const liga = (v: boolean) => hero && (hero.dataset.aovivo = v ? 'sim' : 'nao');
 
-  // A data do próximo domingo é recalculada no navegador: o HTML pode ter
+  // O próximo culto é recalculado no navegador: o HTML pode ter
   // sido gerado ontem.
-  document.querySelectorAll('[data-proximo-domingo]').forEach((el) => (el.textContent = proximoDomingo()));
+  const culto = proximoCulto();
+  document.querySelectorAll<HTMLElement>('[data-culto]').forEach((el) => (el.textContent = culto[el.dataset.culto as keyof typeof culto]));
 
   // "AO VIVO" acende pelo horário do culto (domingo 18h–20h em Londres) OU
   // quando a tradução ao vivo está ligada no Painel Admin — o sinal mais

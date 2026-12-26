@@ -46,6 +46,11 @@ import { rota } from '../../lib/rotas';
 
   function cartaoAviso(a: any) {
     const c = el('article', 'cartao destaque destaque-aviso');
+    if (a.imagem_url) {
+      const img = el('img', 'destaque-imagem') as HTMLImageElement;
+      img.src = a.imagem_url; img.alt = '';
+      c.append(img);
+    }
     const corpo = el('div', 'destaque-corpo');
     corpo.append(el('span', 'destaque-rotulo', 'Aviso importante'), el('h3', '', a.titulo));
     if (a.texto) corpo.append(el('p', 'destaque-texto', a.texto));
@@ -86,7 +91,7 @@ import { rota } from '../../lib/rotas';
     if (!secao || !grade) return;
     try {
       const [avisos, eventos] = await Promise.all([
-        buscar('avisos?select=id,titulo,texto,cta_texto,cta_url&destaque_home=eq.true&limit=1'),
+        buscar('avisos?select=*&destaque_home=eq.true&limit=1'),
         buscar('agenda_eventos?select=id,nome,descricao,cor,data,recorrente,dia_semana,horario,cta_texto,cta_url,imagem_url&destaque_home=eq.true&limit=1'),
       ]);
       const hoje = new Date().toISOString().slice(0, 10);

@@ -18,12 +18,31 @@ function partesLondres(d = new Date()) {
 
 const dd = (n: number) => String(n).padStart(2, '0');
 
+// Domingos sem culto e cultos fora do domingo (recesso de fim de ano). O resto
+// do site lê `agenda_eventos.volta_em`; isto é para o cartão "Próximo culto" e
+// o "AO VIVO", que rodam no navegador.
+const DOMINGOS_SEM_CULTO = ['2026-12-27', '2027-01-03'];
+const CULTOS_ESPECIAIS = [{ iso: '2026-12-31', titulo: 'Quinta, 21h30', horario: 'Das 21h30 à meia-noite' }];
+
+/** O próximo culto de verdade: o domingo ou um culto especial antes dele. */
+export function proximoCulto(agora = new Date()) {
+  const p = partesLondres(agora);
+  const hoje = `${p.ano}-${dd(p.mes)}-${dd(p.dia)}`;
+  const domingo = proximoDomingo(agora);
+  const isoDomingo = domingo.split('/').reverse().join('-');
+  const esp = CULTOS_ESPECIAIS.find((c) => c.iso >= hoje && c.iso < isoDomingo);
+  return esp
+    ? { titulo: esp.titulo, horario: esp.horario, data: esp.iso.split('-').reverse().join('/') }
+    : { titulo: 'Domingo, 18h', horario: 'Das 18h às 20h', data: domingo };
+}
+
 /** Próximo domingo de culto em DD/MM/AAAA (hoje, se for domingo antes das 20h). */
 export function proximoDomingo(agora = new Date()): string {
   const p = partesLondres(agora);
   let soma = (7 - p.semana) % 7;
   if (soma === 0 && p.hora >= 20) soma = 7;
-  const d = new Date(Date.UTC(p.ano, p.mes - 1, p.dia + soma));
+  let d = new Date(Date.UTC(p.ano, p.mes - 1, p.dia + soma));
+  while (DOMINGOS_SEM_CULTO.includes(d.toISOString().slice(0, 10))) d = new Date(d.getTime() + 7 * 86_400_000);
   return `${dd(d.getUTCDate())}/${dd(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
 }
 
@@ -31,6 +50,7 @@ export function proximoDomingo(agora = new Date()): string {
 export function aoVivoPeloHorario(agora = new Date()): boolean {
   const p = partesLondres(agora);
   const min = p.hora * 60 + p.minuto;
+  if (DOMINGOS_SEM_CULTO.includes(`${p.ano}-${dd(p.mes)}-${dd(p.dia)}`)) return false;
   return p.semana === 0 && min >= 17 * 60 + 55 && min <= 20 * 60 + 15;
 }
 
@@ -41,8 +61,15 @@ export function diaMes(iso: string) {
   return { dia: d, mes: meses[Number(m) - 1] };
 }
 
-/** Próxima ocorrência de um dia da semana (0 = domingo), em ISO. */
-export function proximaData(diaSemana: number, agora = new Date()): string {
+/** Está em recesso? (`volta_em` ainda no futuro, no dia de Londres) */
+export function emRecesso(voltaEm?: string | null, agora = new Date()): boolean {
+  const p = partesLondres(agora);
+  return !!voltaEm && voltaEm > `${p.ano}-${dd(p.mes)}-${dd(p.dia)}`;
+}
+
+/** Próxima ocorrência de um dia da semana (0 = domingo), em ISO. Em recesso, a data de retorno. */
+export function proximaData(diaSemana: number, voltaEm?: string | null, agora = new Date()): string {
+  if (emRecesso(voltaEm, agora)) return voltaEm!;
   const p = partesLondres(agora);
   const soma = (diaSemana - p.semana + 7) % 7;
   const d = new Date(Date.UTC(p.ano, p.mes - 1, p.dia + soma));

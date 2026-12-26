@@ -26,8 +26,8 @@ const reflexao = devocional
 const estudo = eventos.find((e) => /estudo/i.test(e.nome));
 const culto = eventos.find((e) => /culto/i.test(e.nome));
 const miniEventos = [
-  estudo && { nome: 'Estudo Bíblico', quando: `${DIAS[estudo.dia_semana!]} · ${horaCurta(estudo.horario)} · Zoom`, iso: estudoISO ?? proximaData(estudo.dia_semana!), cor: 'capa-0' },
-  culto && { nome: 'Culto Dominical', quando: `Domingo · ${horaCurta(culto.horario)}`, iso: proximaData(0), cor: 'capa-1' },
+  estudo && { nome: 'Estudo Bíblico', quando: `${DIAS[estudo.dia_semana!]} · ${horaCurta(estudo.horario)} · Zoom`, iso: estudoISO ?? proximaData(estudo.dia_semana!, estudo.volta_em), cor: 'capa-0' },
+  culto && { nome: 'Culto Dominical', quando: `Domingo · ${horaCurta(culto.horario)}`, iso: proximaData(0, culto.volta_em), cor: 'capa-1' },
 ].filter(Boolean).sort((a: any, b: any) => a.iso.localeCompare(b.iso)) as { nome: string; quando: string; iso: string; cor: string }[];
 ---
 <Base atual="">
@@ -57,8 +57,9 @@ const miniEventos = [
               <span class="encontro-quando">{c.quando}</span>
             </div>
             <p>{c.convite}</p>
-            {c.ehEstudo && estudoISO && <span class="encontro-proximo">Próximo: {dataBR(estudoISO)}</span>}
-            {c.ehOracao && <span class="encontro-proximo">Próximo: {dataBR(proximaData(c.diaSemana))}</span>}
+            {c.voltaEm && <span class="encontro-proximo">Volta em {dataBR(c.voltaEm)}</span>}
+            {!c.voltaEm && c.ehEstudo && estudoISO && <span class="encontro-proximo">Próximo: {dataBR(estudoISO)}</span>}
+            {!c.voltaEm && c.ehOracao && <span class="encontro-proximo">Próximo: {dataBR(proximaData(c.diaSemana))}</span>}
           </article>
         ))}
       </div>
