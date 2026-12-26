@@ -8,11 +8,13 @@
 // Revisada em 17/10/2026: chats (Igreja, grupos, Banda) guardados 15 dias,
 // moderação (regras, denunciar, bloquear, suspender, filtro) pela diretriz
 // 1.2 da Apple, e autorização de fotos/vídeos das crianças.
+// Revisada em 26/12/2026 (rascunho para o Marcos aprovar): localização nos
+// chats (App 1.8.0). Tem de estar no ar ANTES de a 1.8.0 sair nas lojas.
 import Base from '../layouts/Base.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 ---
 <Base titulo="Política de Privacidade · Peniel Church" descricao="Política de privacidade do app e do site da Peniel Church.">
-  <TopoPagina sobretitulo="Peniel Church App e site" titulo="Política de Privacidade" lead="Última atualização: 17/10/2026" />
+  <TopoPagina sobretitulo="Peniel Church App e site" titulo="Política de Privacidade" lead="Última atualização: 26/12/2026" />
 
   <section class="secao" style="padding-bottom:84px">
     <div class="wrap">
@@ -31,12 +33,13 @@ import TopoPagina from '../components/TopoPagina.astro';
           <li><strong>Filhos (ministério infantil):</strong> se você cadastra seus filhos, guardamos o nome, a data de nascimento e as informações de segurança que você decide informar, como alergias, necessidades especiais e recados para a equipe. Também guardamos a sua resposta sobre autorizar ou não fotos e vídeos da criança. Ver a seção 8.</li>
           <li><strong>Visitantes:</strong> nome e, se você quiser informar, telefone, e-mail e como conheceu a igreja, quando você preenche o formulário de visitante ou a recepção registra a sua visita.</li>
           <li><strong>Conteúdo que você envia:</strong> pedidos de oração; mensagens, áudios, fotos, vídeos, arquivos e reações nos chats (Chat da Igreja, chats dos grupos e chat da Banda); e confirmações de presença em eventos, estudos e escalas.</li>
+          <li><strong>Localização (só quando você decide enviar):</strong> nos chats, você pode enviar o lugar onde está ou compartilhar a sua localização ao vivo por 30 minutos, 1 hora ou 8 horas. O App só acessa a sua localização se você permitir no celular e usar essa função. No compartilhamento ao vivo, ela continua sendo atualizada com o celular bloqueado, até o tempo acabar ou você tocar em Parar.</li>
           <li><strong>Moderação dos chats:</strong> o seu aceite das Regras da comunidade, as denúncias que você faz, as pessoas que você bloqueia e, se for o caso, uma suspensão aplicada pela administração. Ver a seção 5.</li>
           <li><strong>Contribuições:</strong> valor, data e tipo (dízimo ou oferta) das doações feitas pelo App ou pelo Site.</li>
           <li><strong>Formulário de contato do Site:</strong> nome, e-mail e a mensagem que você escreve.</li>
           <li><strong>Notificações:</strong> um identificador do aparelho (token de notificação push), usado para enviar avisos, devocionais e lembretes.</li>
         </ul>
-        <p>Não coletamos a sua localização, os contatos do seu telefone nem dados para publicidade ou rastreamento.</p>
+        <p>Não coletamos a sua localização em nenhum outro momento, nem os contatos do seu telefone, nem dados para publicidade ou rastreamento.</p>
 
         <h2>3. Como usamos os dados</h2>
         <ul>
@@ -53,7 +56,7 @@ import TopoPagina from '../components/TopoPagina.astro';
 
         <h2>4. Quem vê os seus dados</h2>
         <p>O cadastro completo só é visto por você e pela administração da igreja. Os líderes veem o que precisam para cuidar do próprio grupo. Outros membros veem, no máximo, o seu nome e a data de aniversário (dia e mês), e você pode esconder o aniversário no seu cadastro. </p>
-        <p>As mensagens dos chats só são vistas por quem participa de cada um: o Chat da Igreja, pelos membros da igreja; o chat de um grupo, pelos participantes daquele grupo; e o chat da Banda, pela equipe da Banda. A administração da igreja pode ver e apagar mensagens para moderar os chats. As mensagens são apagadas automaticamente depois de 15 dias.</p>
+        <p>As mensagens dos chats só são vistas por quem participa de cada um: o Chat da Igreja, pelos membros da igreja; o chat de um grupo, pelos participantes daquele grupo; e o chat da Banda, pela equipe da Banda. A administração da igreja pode ver e apagar mensagens para moderar os chats. As mensagens são apagadas automaticamente depois de 15 dias. A localização que você envia num chat só é vista por quem participa daquele chat.</p>
 
         <h2>5. Chats: regras, denúncias e bloqueios</h2>
         <p>Os chats do App são só para membros da igreja. Antes de participar, cada pessoa aceita as Regras da comunidade, que pedem respeito e proíbem conteúdo ofensivo, sexual, violento ou ilegal, a divulgação de dados pessoais de outras pessoas e a publicação de foto ou vídeo de criança sem autorização dos pais ou responsáveis. Não há tolerância com conteúdo ofensivo ou com quem abusa.</p>
@@ -74,7 +77,7 @@ import TopoPagina from '../components/TopoPagina.astro';
           <li><strong>Microsoft Azure:</strong> tradução ao vivo do culto. Só o áudio da pregação é enviado; nenhum dado seu é enviado.</li>
           <li><strong>Google Drive:</strong> materiais de estudo dos grupos.</li>
           <li><strong>GitHub Pages:</strong> hospedagem do Site.</li>
-          <li><strong>Google Maps e Google Fonts:</strong> o mapa da página inicial e as fontes do Site são carregados dos servidores do Google, que recebem o endereço IP de quem visita, como em qualquer site que os usa.</li>
+          <li><strong>Google Maps e Google Fonts:</strong> os mapas dos chats no App para Android, o mapa da página inicial e as fontes do Site são carregados dos servidores do Google, que recebem o endereço IP de quem visita, como em qualquer site que os usa.</li>
         </ul>
         <p>Textos públicos da igreja, como avisos e devocionais, podem ser enviados a um serviço de tradução automática para aparecerem em outros idiomas. Esses textos não contêm dados pessoais seus.</p>
 
@@ -96,7 +99,7 @@ import TopoPagina from '../components/TopoPagina.astro';
         <p>Crianças não participam dos chats. O chat do ministério infantil é usado só pelos adultos da equipe.</p>
 
         <h2>9. Por quanto tempo guardamos</h2>
-        <p>Mantemos os seus dados enquanto a sua conta ou o seu cadastro estiverem ativos. Mensagens dos chats são apagadas depois de 15 dias. Denúncias e bloqueios ficam guardados enquanto forem necessários para a segurança da comunidade e são apagados quando a conta de quem os fez é excluída. Quando você pede a exclusão, removemos os seus dados pessoais, exceto quando a lei exige guardar por mais tempo, como registros financeiros de doações.</p>
+        <p>Mantemos os seus dados enquanto a sua conta ou o seu cadastro estiverem ativos. Mensagens dos chats são apagadas depois de 15 dias. A posição da localização ao vivo é apagada poucos minutos depois que o compartilhamento termina; a localização enviada numa mensagem segue o prazo das mensagens. Denúncias e bloqueios ficam guardados enquanto forem necessários para a segurança da comunidade e são apagados quando a conta de quem os fez é excluída. Quando você pede a exclusão, removemos os seus dados pessoais, exceto quando a lei exige guardar por mais tempo, como registros financeiros de doações.</p>
 
         <h2>10. Alterações a esta política</h2>
         <p>Podemos atualizar esta política de tempos em tempos. Mudanças importantes serão avisadas pelo App.</p>
