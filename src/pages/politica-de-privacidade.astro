@@ -10,6 +10,9 @@
 // 1.2 da Apple, e autorização de fotos/vídeos das crianças.
 // Revisada em 26/12/2026 (rascunho para o Marcos aprovar): localização nos
 // chats (App 1.8.0). Tem de estar no ar ANTES de a 1.8.0 sair nas lojas.
+// Revisada em 31/12/2026: mensagens dos chats guardadas no arquivo da igreja
+// (antes, 15 dias) e limpeza individual. Tem de estar no ar ANTES da migração
+// 20261231140000_chats_guardar_tudo.sql do app.
 import Base from '../layouts/Base.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 ---
@@ -56,7 +59,7 @@ import TopoPagina from '../components/TopoPagina.astro';
 
         <h2>4. Quem vê os seus dados</h2>
         <p>O cadastro completo só é visto por você e pela administração da igreja. Os líderes veem o que precisam para cuidar do próprio grupo. Outros membros veem, no máximo, o seu nome e a data de aniversário (dia e mês), e você pode esconder o aniversário no seu cadastro. </p>
-        <p>As mensagens dos chats só são vistas por quem participa de cada um: o Chat da Igreja, pelos membros da igreja; o chat de um grupo, pelos participantes daquele grupo; e o chat da Banda, pela equipe da Banda. A administração da igreja pode ver e apagar mensagens para moderar os chats. As mensagens são apagadas automaticamente depois de 15 dias. A localização que você envia num chat só é vista por quem participa daquele chat.</p>
+        <p>As mensagens dos chats só são vistas por quem participa de cada um: o Chat da Igreja, pelos membros da igreja; o chat de um grupo, pelos participantes daquele grupo; e o chat da Banda, pela equipe da Banda. A administração da igreja pode ver e apagar mensagens para moderar os chats. As conversas privadas só são vistas por quem participa delas; a administração só vê o que for denunciado e, nas conversas entre um adulto e um menor de 18 anos, a equipe de proteção pode ler a conversa informando o motivo. A localização que você envia num chat só é vista por quem participa daquele chat.</p>
 
         <h2>5. Chats: regras, denúncias e bloqueios</h2>
         <p>Os chats do App são só para membros da igreja. Antes de participar, cada pessoa aceita as Regras da comunidade, que pedem respeito e proíbem conteúdo ofensivo, sexual, violento ou ilegal, a divulgação de dados pessoais de outras pessoas e a publicação de foto ou vídeo de criança sem autorização dos pais ou responsáveis. Não há tolerância com conteúdo ofensivo ou com quem abusa.</p>
@@ -99,7 +102,7 @@ import TopoPagina from '../components/TopoPagina.astro';
         <p>Crianças não participam dos chats. O chat do ministério infantil é usado só pelos adultos da equipe.</p>
 
         <h2>9. Por quanto tempo guardamos</h2>
-        <p>Mantemos os seus dados enquanto a sua conta ou o seu cadastro estiverem ativos. Mensagens dos chats são apagadas depois de 15 dias. A posição da localização ao vivo é apagada poucos minutos depois que o compartilhamento termina; a localização enviada numa mensagem segue o prazo das mensagens. Denúncias e bloqueios ficam guardados enquanto forem necessários para a segurança da comunidade e são apagados quando a conta de quem os fez é excluída. Quando você pede a exclusão, removemos os seus dados pessoais, exceto quando a lei exige guardar por mais tempo, como registros financeiros de doações.</p>
+        <p>Mantemos os seus dados enquanto a sua conta ou o seu cadastro estiverem ativos. As mensagens e os arquivos dos chats ficam guardados no arquivo da igreja, sem prazo automático; as conversas privadas entre um adulto e um menor de 18 anos são apagadas depois de 4 meses. Você pode apagar as mensagens que enviou, e aí elas saem para todos e também do arquivo. Em Perfil, Meus chats, você pode ligar uma limpeza automática (7 dias, 15 dias ou 1 mês): ela esconde as mensagens antigas só para você, e a igreja continua com a cópia no arquivo. Se quiser que a igreja apague os seus dados dos chats, escreva para info@penielchurch.org.uk. A posição da localização ao vivo é apagada poucos minutos depois que o compartilhamento termina; a localização enviada numa mensagem segue o prazo das mensagens. Denúncias e bloqueios ficam guardados enquanto forem necessários para a segurança da comunidade e são apagados quando a conta de quem os fez é excluída. Quando você pede a exclusão, removemos os seus dados pessoais, exceto quando a lei exige guardar por mais tempo, como registros financeiros de doações.</p>
 
         <h2>10. Alterações a esta política</h2>
         <p>Podemos atualizar esta política de tempos em tempos. Mudanças importantes serão avisadas pelo App.</p>
